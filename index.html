@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kemet Craft AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="logo">Keme<span class="ankh">𓋹</span> Craft <span>AI</span></div>
+    <div class="nav-actions">
+      <span id="user-badge" class="user-badge" style="display:none;"></span>
+      <button id="logout-btn" class="small-btn" onclick="logout()" style="display:none;">Logout</button>
+      <button id="lang-btn" class="lang-btn" onclick="changeLanguage()">عربي</button>
+    </div>
+  </header>
+
+  <!-- شاشة تسجيل الدخول وتحديد الصلاحيات (User / Admin) -->
+  <section id="login-section" class="login-box">
+    <h2 id="login-title">Welcome to Kemet Craft AI</h2>
+    <p id="login-sub">Choose your role to start exploring Egyptian crafts:</p>
+    
+    <input type="text" id="username-input" placeholder="Enter your name..." class="input-field">
+    
+    <select id="role-select" class="input-field" onchange="toggleAdminPass()">
+      <option value="student">Student / Learner (طالب)</option>
+      <option value="admin">System Admin (مدير النظام)</option>
+    </select>
+
+    <input type="password" id="admin-pass" placeholder="Admin Password (1234)" class="input-field" style="display:none;">
+    
+    <button id="login-btn" class="primary-btn" onclick="login()">Enter Platform</button>
+    <p id="login-error" style="color:red; margin-top:10px;"></p>
+  </section>
+
+  <!-- محتوى المنصة الرئيسي (يظهر بعد الدخول) -->
+  <main id="main-app" style="display:none;">
+
+    <!-- القسم الترحيبي -->
+    <section class="hero">
+      <span id="badge-text" class="badge">AI & Egyptian Heritage Platform</span>
+      <h1 id="hero-title">Discover. Learn. Preserve.</h1>
+      <p id="hero-desc">Learn traditional Egyptian crafts, test your skills, and identify crafts using AI.</p>
+      <div class="score-bar">
+        <span id="points-label">Your Points:</span> <strong id="user-points">0</strong> ⭐
+      </div>
+    </section>
+
+    <!-- لوحة تحكم مدير النظام (تظهر للـ Admin فقط) -->
+    <section id="admin-panel" class="admin-section" style="display:none;">
+      <h2 id="admin-title">⚙️ Admin Dashboard (لوحة تحكم المدير)</h2>
+      <p id="admin-stats">Total Registered Students: 0</p>
+      
+      <div class="add-craft-form">
+        <h3>Add New Craft to Database (إضافة حرفة جديدة)</h3>
+        <input type="text" id="new-craft-en" placeholder="Craft Name in English (e.g., Copperwork)" class="input-field">
+        <input type="text" id="new-craft-ar" placeholder="اسم الحرفة بالعربي (مثال: صناعة النحاس)" class="input-field">
+        <input type="text" id="new-desc-en" placeholder="Short description in English" class="input-field">
+        <input type="text" id="new-desc-ar" placeholder="وصف مختصر بالعربي" class="input-field">
+        <button class="primary-btn" onclick="addNewCraft()">Save Craft</button>
+      </div>
+    </section>
+
+    <!-- قسم عرض الحرف (يُحمل من قاعدة البيانات) -->
+    <section id="crafts" class="crafts-section">
+      <h2 id="crafts-title">Egyptian Traditional Crafts</h2>
+      <p id="crafts-sub" class="subtitle">Select a craft to read, listen, and take a quiz.</p>
+      <div id="cards-container" class="cards-container"></div>
+    </section>
+
+    <!-- قسم الدرس التفاعلي + الصوت (Accessibility) + الاختبار -->
+    <section id="lesson-box" class="lesson-section" style="display: none;">
+      <div class="lesson-header">
+        <h2 id="lesson-title"></h2>
+        <button class="audio-btn" onclick="speakLesson()">🔊 Listen (استمع للدرس)</button>
+      </div>
+      <img id="lesson-img" class="lesson-image" src="" alt="Craft Image">
+      <p id="lesson-desc" class="lesson-text"></p>
+      <div class="tools-box">
+        <strong id="tools-label">Tools Used:</strong>
+        <span id="lesson-tools"></span>
+      </div>
+
+      <div class="quiz-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 id="quiz-heading" style="margin:0;">Quick Quiz</h3>
+          <span id="quiz-progress" style="font-weight:bold; color:#8b3a2b;">Question 1 / 3</span>
+        </div>
+        <p id="quiz-question" style="font-weight:600; margin-bottom:10px;"></p>
+        <div class="options-container" id="quiz-options">
+          <button id="opt0" class="option-btn" onclick="checkAnswer(0)"></button>
+          <button id="opt1" class="option-btn" onclick="checkAnswer(1)"></button>
+          <button id="opt2" class="option-btn" onclick="checkAnswer(2)"></button>
+        </div>
+        <p id="quiz-result"></p>
+        <button id="next-q-btn" class="card-btn" onclick="nextQuestion()" style="display:none; margin-top:12px;">Next Question ➔</button>
+      </div>
+    </section>
+
+    <!-- قسم الذكاء الاصطناعي (AI Craft Scanner) -->
+    <section class="scanner-section">
+      <h2 id="scan-title">AI Craft Scanner</h2>
+      <p id="scan-desc">Upload a photo of a craft to identify it using our AI model.</p>
+      <div class="upload-box">
+        <input type="file" id="craft-image" accept="image/*" onchange="analyzeImage(event)">
+        <br>
+        <img id="preview-img" style="display:none; max-width:200px; margin:15px auto; border-radius:10px;">
+        <p id="upload-status">No photo chosen yet.</p>
+      </div>
+    </section>
+
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
