@@ -395,8 +395,41 @@ function changeLanguage() {
 }
 
 // ربط نموذج الذكاء الاصطناعي من Teachable Machine
-var modelURL = "https://teachablemachine.withgoogle.com/models/aKooLqgIr/";
+// رابط الموديل الجديد (الحرف + الأماكن الأثرية)
+var modelURL = "https://teachablemachine.withgoogle.com/models/TwUPQ3CON/";
 var aiModel = null;
+
+// قاعدة بيانات معلومات الأماكن الأثرية والحرف
+var aiInfoDB = {
+  "Pyramids of Giza": {
+    ar: "أهرامات الجيزة: من عجائب الدنيا السبع القديمة، بُنيت كمقابر ملكية للفراعنة خوفو وخفرع ومنقرع منذ أكثر من 4500 عام في الجيزة.",
+    en: "Pyramids of Giza: One of the Seven Wonders of the Ancient World, built as royal tombs over 4,500 years ago."
+  },
+  "Karnak Temple": {
+    ar: "معبد الكرنك: أكبر مجمع ديني في العالم القديم، يقع في الأقصر وتشتهر قاعته الكبرى بـ 134 عموداً حجرياً عملاقاً.",
+    en: "Karnak Temple: The largest ancient religious complex in the world, located in Luxor, famous for its Great Hypostyle Hall."
+  },
+  "Abu Simbel": {
+    ar: "معبد أبو سمبل: معبدان منحوتان في الصخر بأسوان شيدهما الملك رمسيس الثاني، ويُعرف بظاهرة تعامد الشمس على وجه الملك مرتين سنوياً.",
+    en: "Abu Simbel: Two massive rock-cut temples in Aswan built by Ramses II, famous for the solar alignment phenomenon."
+  },
+  "Citadel of Qaitbay": {
+    ar: "قلعة قايتباي: قلعة دفاعية تاريخية تقع على ساحل البحر المتوسط بالإسكندرية، بُنيت عام 1477م في موقع فنار الإسكندرية القديم.",
+    en: "Citadel of Qaitbay: A 15th-century defensive fortress in Alexandria built on the exact site of the ancient Lighthouse of Alexandria."
+  },
+  "Khayamiya": {
+    ar: "الخيامية: فن تطريز الأقمشة الملونة يدوياً في القاهرة التاريخية، ويتركز حالياً في شارع الخيامية بباب زويلة.",
+    en: "Khayamiya: Authentic Egyptian hand-stitched fabric art centered near Bab Zuweila in Historic Cairo."
+  },
+  "Pottery": {
+    ar: "الفخار: من أقدم الحرف المصرية منذ أكثر من 7000 عام باستخدام طمي النيل وتُعد الفسطاط وقرية تونس أشهر مراكزه.",
+    en: "Pottery: One of Egypt's oldest crafts using Nile clay, thriving today in Al-Fustat and Tunis Village."
+  },
+  "Hand Weaving": {
+    ar: "النسيج اليدوي: صناعة الكليم واللوحات المنسوجة بالصوف الطبيعي على النول الخشبي في الحرانية وأخميم وفوه.",
+    en: "Hand Weaving: Traditional wool tapestries and kilims crafted on wooden looms in Harrania and Akhmim."
+  }
+};
 
 async function analyzeImage(event) {
   var file = event.target.files[0];
@@ -433,9 +466,14 @@ async function analyzeImage(event) {
   status.style.color = "#8b3a2b";
   status.style.fontWeight = "bold";
 
+  var infoText = "";
+  if (aiInfoDB[bestName]) {
+    infoText = "\n\n" + (lang == "en" ? aiInfoDB[bestName].en : aiInfoDB[bestName].ar);
+  }
+
   if (lang == "en") {
-    status.innerText = "AI Result: " + bestName + " (" + percent + "% confidence)";
+    status.innerText = "AI Result: " + bestName + " (" + percent + "% confidence)" + infoText;
   } else {
-    status.innerText = "نتيجة الذكاء الاصطناعي: " + bestName + " (بنسبة تأكد " + percent + "%)";
+    status.innerText = "نتيجة الذكاء الاصطناعي: " + bestName + " (بنسبة تأكد " + percent + "%)" + infoText;
   }
 }
