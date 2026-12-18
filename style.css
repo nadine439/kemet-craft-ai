@@ -1,67 +1,40 @@
-﻿/* استيراد خطوط عصرية للعربي والإنجليزي */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
-
-:root {
-  --sand-bg: #f8f3eb;
-  --sand-card: rgba(255, 253, 249, 0.94);
-  --terracotta: #8b3a2b;
-  --terracotta-dark: #68281c;
-  --gold: #d4a359;
-  --gold-light: #ebd19e;
-  --text-dark: #2c1e16;
-  --text-muted: #635347;
-}
-
-* {
+﻿* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
 body {
-  font-family: 'Cairo', 'Poppins', sans-serif;
-  background-color: var(--sand-bg);
-  color: var(--text-dark);
-  line-height: 1.7;
-  min-height: 100vh;
-  /* خلفية هيروغليفية أوضح شوية شبه جدران المعابد */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'%3E%3Ctext x='15' y='45' fill='%238b3a2b' fill-opacity='0.24' font-size='28'%3E𓋹 𓂀 𓆣 𓇳 𓏏%3C/text%3E%3Ctext x='5' y='95' fill='%23a67c37' fill-opacity='0.22' font-size='28'%3E𓈖 𓊹 𓄿 𓋴 𓅓%3C/text%3E%3C/svg%3E");
-  background-attachment: fixed;
+  background-color: #faf6f0;
+  color: #2c1e16;
+  line-height: 1.6;
 }
 
-/* الشريط العلوي */
+/* الهيدر */
 .navbar {
+  background-color: #7c2d1d;
+  color: #fff;
+  padding: 14px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 6%;
-  background: linear-gradient(90deg, #68281c, #8b3a2b);
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(104, 40, 28, 0.25);
-  border-bottom: 3px solid var(--gold);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
 .logo {
-  font-family: 'Poppins', 'Cairo', sans-serif;
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: bold;
   letter-spacing: 0.5px;
-  display: flex;
-  align-items: center;
+}
+
+.logo .ankh {
+  color: #f4d35e;
+  margin: 0 2px;
 }
 
 .logo span {
-  color: var(--gold-light);
-}
-
-.ankh {
-  color: var(--gold-light);
-  font-size: 1.85rem;
-  margin: 0 2px;
-  line-height: 1;
+  color: #f4d35e;
 }
 
 .nav-actions {
@@ -71,257 +44,229 @@ body {
 }
 
 .user-badge {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid var(--gold-light);
-  padding: 5px 14px;
+  background-color: rgba(255,255,255,0.15);
+  padding: 5px 12px;
   border-radius: 20px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 14px;
 }
 
 .lang-btn, .small-btn {
-  background: var(--gold);
+  background-color: #e6c67c;
   color: #2c1e16;
   border: none;
-  padding: 7px 16px;
+  padding: 6px 14px;
   border-radius: 20px;
-  font-weight: 700;
+  font-weight: bold;
   cursor: pointer;
-  font-family: inherit;
-  transition: all 0.25s ease;
 }
 
 .lang-btn:hover, .small-btn:hover {
-  background: var(--gold-light);
-  transform: translateY(-2px);
+  background-color: #f4d35e;
 }
 
-.small-btn {
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.6);
+/* تسجيل الدخول */
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 82vh;
+  padding: 20px;
 }
 
-.small-btn:hover {
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-}
-
-/* شاشة تسجيل الدخول */
 .login-box {
-  max-width: 440px;
-  margin: 70px auto;
-  background: var(--sand-card);
-  padding: 36px 30px;
-  border-radius: 20px;
+  background: #fff;
+  padding: 35px 30px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 400px;
   text-align: center;
-  box-shadow: 0 12px 35px rgba(44, 30, 22, 0.12);
-  border: 1px solid rgba(212, 163, 89, 0.5);
-  border-top: 6px solid var(--terracotta);
+  border-top: 5px solid #7c2d1d;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 }
 
 .login-box h2 {
-  color: var(--terracotta);
   margin-bottom: 8px;
-  font-size: 1.65rem;
+  color: #2c1e16;
 }
 
 .login-box p {
-  color: var(--text-muted);
+  font-size: 14px;
+  color: #66564c;
   margin-bottom: 20px;
-  font-size: 0.95rem;
 }
 
 .input-field {
   width: 100%;
-  padding: 12px 15px;
-  margin-bottom: 14px;
-  border: 1.5px solid #dccbb5;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  background: #fffdf9;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #d5c7bc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
 }
 
 .input-field:focus {
-  outline: none;
-  border-color: var(--terracotta);
-  box-shadow: 0 0 0 3px rgba(139, 58, 43, 0.15);
+  border-color: #7c2d1d;
 }
 
+/* الأزرار */
 .primary-btn {
-  width: 100%;
-  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
+  background-color: #7c2d1d;
   color: #fff;
   border: none;
   padding: 12px 24px;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(139, 58, 43, 0.25);
+  transition: 0.2s;
+}
+
+.login-box .primary-btn {
+  width: 100%;
 }
 
 .primary-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(139, 58, 43, 0.35);
+  background-color: #5e2115;
 }
 
-/* القسم الرئيسي */
-main {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 30px 20px 60px;
+.card-btn {
+  background-color: transparent;
+  color: #7c2d1d;
+  border: 2px solid #7c2d1d;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-/* القسم الترحيبي Hero */
+.card-btn:hover {
+  background-color: #7c2d1d;
+  color: #fff;
+}
+
+/* البانر */
 .hero {
   text-align: center;
-  padding: 45px 25px;
-  background: var(--sand-card);
-  border-radius: 22px;
-  margin-bottom: 35px;
-  border: 1px solid rgba(212, 163, 89, 0.45);
-  box-shadow: 0 10px 28px rgba(44, 30, 22, 0.08);
+  padding: 50px 20px 30px;
+  background: #f3eadf;
 }
 
 .badge {
   display: inline-block;
-  background: rgba(139, 58, 43, 0.1);
-  color: var(--terracotta);
-  border: 1px solid rgba(139, 58, 43, 0.28);
-  padding: 5px 16px;
+  background-color: #e6c67c;
+  color: #2c1e16;
+  padding: 5px 14px;
   border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
 }
 
 .hero h1 {
-  font-size: 2.3rem;
-  color: var(--terracotta);
+  font-size: 36px;
+  color: #7c2d1d;
   margin-bottom: 10px;
 }
 
 .hero p {
-  font-size: 1.05rem;
-  color: var(--text-muted);
+  font-size: 17px;
+  color: #5a463a;
   max-width: 650px;
-  margin: 0 auto 20px;
+  margin: 0 auto 18px;
 }
 
 .score-bar {
   display: inline-block;
-  background: linear-gradient(90deg, #fff8eb, #f3e0bc);
-  border: 1.5px solid var(--gold);
-  padding: 8px 22px;
+  background: #fff;
+  padding: 8px 20px;
   border-radius: 25px;
-  font-weight: 700;
-  color: var(--text-dark);
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
-/* لوحة تحكم الأدمن */
+/* لوحة الأدمن */
 .admin-section {
-  background: var(--sand-card);
-  border: 2px dashed var(--gold);
-  border-radius: 18px;
+  max-width: 750px;
+  margin: 25px auto;
+  background: #fff;
   padding: 25px;
-  margin-bottom: 35px;
+  border-radius: 12px;
+  border-left: 5px solid #e6c67c;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
 }
 
 .admin-section h2 {
-  color: var(--terracotta);
   margin-bottom: 8px;
+  color: #7c2d1d;
 }
 
 .add-craft-form {
   margin-top: 15px;
 }
 
-/* قسم كروت الحرف */
-.crafts-section {
-  text-align: center;
-  margin-bottom: 35px;
+.add-craft-form h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
 }
 
-.crafts-section h2 {
-  color: var(--terracotta);
-  font-size: 1.9rem;
-  margin-bottom: 6px;
+/* الكروت */
+.crafts-section {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+  text-align: center;
 }
 
 .subtitle {
-  color: var(--text-muted);
+  color: #66564c;
   margin-bottom: 25px;
 }
 
 .cards-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 
 .card {
-  background: var(--sand-card);
-  padding: 28px 22px;
-  border-radius: 18px;
-  border: 1px solid rgba(212, 163, 89, 0.4);
-  border-top: 5px solid var(--gold);
-  box-shadow: 0 6px 20px rgba(44, 30, 22, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  border-bottom: 4px solid #7c2d1d;
+  transition: transform 0.2s;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 14px 30px rgba(139, 58, 43, 0.16);
-  border-color: var(--terracotta);
+  transform: translateY(-4px);
 }
 
 .card-icon {
-  font-size: 2.6rem;
-  margin-bottom: 12px;
+  font-size: 40px;
+  margin-bottom: 10px;
 }
 
 .card h3 {
-  color: var(--terracotta);
-  font-size: 1.35rem;
+  color: #7c2d1d;
   margin-bottom: 8px;
 }
 
 .card p {
-  color: var(--text-muted);
-  font-size: 0.94rem;
-  margin-bottom: 18px;
+  font-size: 14px;
+  color: #5a463a;
+  margin-bottom: 16px;
 }
 
-.card-btn {
-  background: transparent;
-  color: var(--terracotta);
-  border: 2px solid var(--terracotta);
-  padding: 8px 20px;
-  border-radius: 25px;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.card-btn:hover {
-  background: var(--terracotta);
-  color: #fff;
-}
-
-/* قسم الدرس التفاعلي */
+/* الدرس والكويز */
 .lesson-section {
-  background: var(--sand-card);
+  max-width: 850px;
+  margin: 30px auto;
+  background: #fff;
   padding: 30px;
-  border-radius: 20px;
-  margin-bottom: 35px;
-  border: 1px solid rgba(212, 163, 89, 0.5);
-  box-shadow: 0 10px 28px rgba(44, 30, 22, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 
 .lesson-header {
@@ -329,126 +274,89 @@ main {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 18px;
-  border-bottom: 2px solid rgba(212, 163, 89, 0.35);
-  padding-bottom: 12px;
-}
-
-.lesson-header h2 {
-  color: var(--terracotta);
-  font-size: 1.65rem;
 }
 
 .audio-btn {
-  background: #2e6f40;
+  background-color: #2c1e16;
   color: #fff;
   border: none;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-family: inherit;
-  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.25s ease;
-}
-
-.audio-btn:hover {
-  background: #21522f;
 }
 
 .lesson-image {
   width: 100%;
-  max-width: 520px;
-  max-height: 320px;
+  max-height: 380px;
   object-fit: cover;
-  border-radius: 14px;
-  display: block;
-  margin: 0 auto 20px;
-  border: 3px solid var(--gold-light);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  margin-bottom: 18px;
 }
 
 .lesson-text {
   white-space: pre-line;
-  font-size: 1.02rem;
-  color: var(--text-dark);
   margin-bottom: 18px;
+  font-size: 16px;
 }
 
 .tools-box {
-  background: #f3ece0;
-  border-inline-start: 4px solid var(--terracotta);
+  background: #f3eadf;
   padding: 12px 16px;
   border-radius: 8px;
   margin-bottom: 22px;
 }
 
-/* قسم الاختبار */
 .quiz-box {
-  background: #fcf8f0;
-  border: 1px solid var(--gold-light);
+  background: #faf6f0;
   padding: 20px;
-  border-radius: 14px;
-}
-
-.quiz-box h3 {
-  color: var(--terracotta);
-  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid #e0d4c8;
 }
 
 .options-container {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 10px;
-  margin-top: 12px;
+  margin-bottom: 12px;
 }
 
 .option-btn {
   background: #fff;
-  border: 1.5px solid var(--gold);
-  color: var(--text-dark);
-  padding: 9px 18px;
-  border-radius: 20px;
-  font-family: inherit;
-  font-weight: 600;
+  border: 1px solid #c9b9ab;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  font-size: 15px;
 }
 
 .option-btn:hover {
-  background: var(--gold);
-  color: #fff;
+  background: #f3eadf;
+  border-color: #7c2d1d;
 }
 
-#quiz-result {
-  margin-top: 12px;
-  font-weight: 700;
-}
-
-/* قسم الذكاء الاصطناعي */
+/* سكانر الـ AI */
 .scanner-section {
-  background: var(--sand-card);
-  padding: 32px 25px;
-  border-radius: 20px;
+  max-width: 750px;
+  margin: 40px auto 60px;
+  padding: 30px 20px;
   text-align: center;
-  border: 1px solid rgba(212, 163, 89, 0.5);
-  box-shadow: 0 10px 28px rgba(44, 30, 22, 0.08);
-}
-
-.scanner-section h2 {
-  color: var(--terracotta);
-  margin-bottom: 6px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
 }
 
 .upload-box {
   margin-top: 18px;
-  padding: 28px 20px;
-  border: 2.5px dashed var(--gold);
-  border-radius: 16px;
-  background: rgba(248, 243, 235, 0.7);
-  transition: border-color 0.25s ease;
+  padding: 25px;
+  border: 2px dashed #c9b9ab;
+  border-radius: 10px;
+  background: #faf6f0;
 }
 
-.upload-box:hover {
-  border-color: var(--terracotta);
+#upload-status {
+  margin-top: 12px;
+  white-space: pre-line;
 }

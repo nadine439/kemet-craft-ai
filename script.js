@@ -4,8 +4,9 @@ var correctAns = 0;
 var selectedIndex = -1;
 var currentQIndex = 0;
 var answeredCurrent = false;
+var currentTab = "crafts";
 
-// قاعدة البيانات الأولية للحرف بمعلومات تفصيلية + 3 أسئلة ذكية لكل حرفة
+// بيانات الحرف
 var defaultCrafts = [
   {
     icon: "🧵",
@@ -60,7 +61,7 @@ Artisans knead the clay with water, shape it on a spinning potter's wheel (Al-Du
 يقوم الحرفي بعجن الطمي بالماء وتشكيله بمهارة على عجلة دوارة تُعرف بـ "الدولاب"، ثم يتركه ليجف في الشمس قبل إدخاله أفران الحرق (الفاخورة) ليكتسب صلابته. وتُعد منطقة الفسطاط بمصر القديمة وقرية تونس بالفيوم من أشهر مراكز صناعة الفخار والخزف في مصر والعالم.`,
     toolsEn: "Nile clay/silt, spinning potter's wheel, water, carving tools, traditional kiln.",
     toolsAr: "طمي النيل، عجلة الفخار الدوارة (الدولاب)، ماء، أدوات نقش، وفرن الحرق.",
-    img: "Pottery.jpg",
+    img: "pottery.jpg",
     questions: [
       {
         qEn: "Why does drinking water stored in a traditional clay 'Qulla' or 'Zir' stay naturally cool in summer?",
@@ -99,7 +100,7 @@ In the 1950s, architect Ramses Wissa Wassef established the famous Art Center in
 في خمسينيات القرن الماضي، أسس المعماري رمسيس ويصا واصف مركزًا عالميًا للفنون في قرية الحرانية بالجيزة، حيث أبدع الحرفيون والشباب في نسج لوحات فنية تلقائية مستوحاة من الطبيعة والريف المصري دون رسوم مسبقة. كما تشتهر مدينتا أخميم بسوهاج وفوه بكفر الشيخ بصناعة المنسوجات والكليم اليدوي.`,
     toolsEn: "Wooden loom, natural wool and cotton threads, wooden shuttle, metal/wooden comb.",
     toolsAr: "نول خشبي، خيوط صوف وقطن طبيعي، مكوك خشبي، ومشط لضم الخيوط.",
-    img: "Weaving.jpg",
+    img: "weaving.jpg",
     questions: [
       {
         qEn: "What made Ramses Wissa Wassef's weaving school in Harrania unique compared to traditional factories?",
@@ -126,7 +127,220 @@ In the 1950s, architect Ramses Wissa Wassef established the famous Art Center in
   }
 ];
 
-// تحميل الحرف من قاعدة البيانات أو حفظ الافتراضية
+// بيانات الآثار
+var monumentsDB = [
+  {
+    icon: "🔺",
+    nameEn: "Pyramids of Giza",
+    nameAr: "أهرامات الجيزة",
+    shortEn: "One of the Seven Wonders of the Ancient World.",
+    shortAr: "إحدى عجائب الدنيا السبع القديمة وأعظم آثار مصر.",
+    descEn: `The Pyramids of Giza (Khufu, Khafre, and Menkaure) were built over 4,500 years ago during Egypt's Old Kingdom (Fourth Dynasty) as monumental royal tombs. The Great Pyramid of Khufu was the tallest man-made structure in the world for over 3,800 years, demonstrating extraordinary ancient Egyptian engineering, astronomy, and mathematics.`,
+    descAr: `بُنيت أهرامات الجيزة (خوفو وخفرع ومنقرع) منذ أكثر من 4500 عام في عصر الدولة القديمة (الأسرة الرابعة) كمقابر ملكية مهيبة للفراعنة. ظل الهرم الأكبر لخوفو أطول بناء صنعه الإنسان في العالم لأكثر من 3800 عام، وهو دليل مذهل على براعة المصريين القدماء في الهندسة والفلك والرياضيات.`,
+    toolsEn: "Limestone and granite blocks, copper chisels, wooden sledges, and ramps.",
+    toolsAr: "كتل الحجر الجيري والجرانيت، أزاميل نحاسية، زلاجات خشبية، ومنحدرات.",
+    img: "pyramids.jpg",
+    questions: [
+      {
+        qEn: "For what primary purpose were the Pyramids of Giza built?",
+        qAr: "ما هو الغرض الأساسي الذي بُنيت من أجله أهرامات الجيزة؟",
+        optsEn: ["Royal tombs for Pharaohs", "Grain storage", "Markets"],
+        optsAr: ["مقابر ملكية للفراعنة", "تخزين الحبوب", "أسواق تجارية"],
+        ans: 0
+      },
+      {
+        qEn: "Which Pharaoh built the largest pyramid at Giza?",
+        qAr: "أي فرعون قام ببناء الهرم الأكبر في الجيزة؟",
+        optsEn: ["Ramses II", "Khufu", "Tutankhamun"],
+        optsAr: ["رمسيس الثاني", "خوفو", "توت عنخ آمون"],
+        ans: 1
+      },
+      {
+        qEn: "Which ancient Egyptian dynasty constructed the Giza Pyramids?",
+        qAr: "في أي أسرة مصرية قديمة شُيّدت أهرامات الجيزة؟",
+        optsEn: ["Fourth Dynasty (Old Kingdom)", "Eighteenth Dynasty", "Ptolemaic Period"],
+        optsAr: ["الأسرة الرابعة (الدولة القديمة)", "الأسرة الثامنة عشرة", "العصر البطلمي"],
+        ans: 0
+      }
+    ]
+  },
+  {
+    icon: "🏛️",
+    nameEn: "Karnak Temple",
+    nameAr: "معبد الكرنك",
+    shortEn: "The largest ancient religious complex in the world.",
+    shortAr: "أكبر مجمع ديني في العالم القديم بمدينة الأقصر.",
+    descEn: `Located on the east bank of the Nile in Luxor, Karnak Temple is the largest ancient religious complex ever built. Constructed and expanded by over 30 pharaohs across 1,500 years, its most famous feature is the Great Hypostyle Hall, filled with 134 massive sandstone columns arranged in 16 rows.`,
+    descAr: `يقع معبد الكرنك على الضفة الشرقية لنهر النيل في الأقصر، وهو أكبر مجمع ديني في العالم القديم. شارك أكثر من 30 فرعوناً في بنائه وتوسيعه على مدار 1500 عام، وتُعد قاعة الأعمدة الكبرى أشهر معالمه حيث تضم 134 عموداً عملاقاً من الحجر الرملي.`,
+    toolsEn: "Sandstone blocks, hieroglyphic carving tools, and painted pigments.",
+    toolsAr: "كتل الحجر الرملي، أدوات نحت الهيروغليفية، وأصباغ تلوين طبيعية.",
+    img: "karnak.jpg",
+    questions: [
+      {
+        qEn: "In which Egyptian city is the Karnak Temple located?",
+        qAr: "في أي مدينة مصرية يقع معبد الكرنك؟",
+        optsEn: ["Alexandria", "Luxor", "Giza"],
+        optsAr: ["الإسكندرية", "الأقصر", "الجيزة"],
+        ans: 1
+      },
+      {
+        qEn: "How many giant columns are in Karnak's Great Hypostyle Hall?",
+        qAr: "كم عدد الأعمدة العملاقة في قاعة الأعمدة الكبرى بمعبد الكرنك؟",
+        optsEn: ["134 columns", "20 columns", "500 columns"],
+        optsAr: ["134 عموداً", "20 عموداً", "500 عمود"],
+        ans: 0
+      },
+      {
+        qEn: "How many pharaohs contributed to expanding Karnak over 1,500 years?",
+        qAr: "كم عدد الفراعنة الذين شاركوا في توسعة وبناء معبد الكرنك؟",
+        optsEn: ["Only 1", "Over 30 pharaohs", "5 pharaohs"],
+        optsAr: ["فرعون واحد فقط", "أكثر من 30 فرعوناً", "5 فراعنة"],
+        ans: 1
+      }
+    ]
+  },
+  {
+    icon: "☀️",
+    nameEn: "Abu Simbel",
+    nameAr: "معبد أبو سمبل",
+    shortEn: "Rock-cut temples famous for the solar alignment phenomenon.",
+    shortAr: "معبدان منحوتان في الصخر يشتهران بتعامد الشمس.",
+    descEn: `Abu Simbel consists of two massive rock-cut temples in Aswan built by King Ramses II in the 13th century BCE. It is world-famous for the solar alignment phenomenon: twice a year (February 22 and October 22), the morning sun shines straight into the inner sanctuary to illuminate the statues of Ramses II and the gods.`,
+    descAr: `يتكون معبد أبو سمبل من معبدين عملاقين منحوتين في الصخر بأسوان شيدهما الملك رمسيس الثاني في القرن الثالث عشر قبل الميلاد. ويشتهر بظاهرة تعامد الشمس الفريدة مرتين سنوياً (22 فبراير و22 أكتوبر)، حيث تتسلل أشعة الشمس إلى قدس الأقداس لتضيء وجه الملك.`,
+    toolsEn: "Carved sandstone cliffs, astronomical alignment calculations.",
+    toolsAr: "نحت مباشر في جبال الحجر الرملي، وحسابات فلكية دقيقة.",
+    img: "abusimbel.jpg",
+    questions: [
+      {
+        qEn: "Which king built the temples of Abu Simbel?",
+        qAr: "أي ملك أمر ببناء معبدي أبو سمبل؟",
+        optsEn: ["Ramses II", "Khafre", "Djoser"],
+        optsAr: ["رمسيس الثاني", "خفرع", "زوسر"],
+        ans: 0
+      },
+      {
+        qEn: "How many times a year does the sun illuminate the inner sanctuary of Abu Simbel?",
+        qAr: "كم مرة في السنة تتعامد الشمس على قدس الأقداس في أبو سمبل؟",
+        optsEn: ["Every day", "Twice a year", "Once every ten years"],
+        optsAr: ["كل يوم", "مرتين في السنة", "مرة كل عشر سنوات"],
+        ans: 1
+      },
+      {
+        qEn: "In which governorate is Abu Simbel located?",
+        qAr: "في أي محافظة مصرية يقع معبد أبو سمبل؟",
+        optsEn: ["Aswan", "Cairo", "Fayoum"],
+        optsAr: ["أسوان", "القاهرة", "الفيوم"],
+        ans: 0
+      }
+    ]
+  },
+  {
+    icon: "🏰",
+    nameEn: "Citadel of Qaitbay",
+    nameAr: "قلعة قايتباي",
+    shortEn: "15th-century fortress built on the ancient Lighthouse site.",
+    shortAr: "قلعة دفاعية تاريخية في الإسكندرية بُنيت عام 1477م.",
+    descEn: `Located on the Mediterranean coast in Alexandria, the Citadel of Qaitbay was built in 1477 CE by Sultan Al-Ashraf Sayf al-Din Qa'it Bay. It stands on the exact site of the ancient Lighthouse of Alexandria (Pharos), one of the Seven Wonders of the Ancient World, and some of the lighthouse's stones were reused in its construction.`,
+    descAr: `تقع قلعة قايتباي على ساحل البحر المتوسط بالإسكندرية، وبناها السلطان الأشرف أبو النصر قايتباي عام 1477م لتأمين السواحل المصرية. شُيّدت القلعة في نفس موقع فنار الإسكندرية القديم (إحدى عجائب الدنيا السبع)، واستُخدمت بعض حجارة الفنار في بنائها.`,
+    toolsEn: "Limestone walls, defensive towers, reused Pharos stones.",
+    toolsAr: "جدران الحجر الجيري، أبراج دفاعية، وأحجار من فنار الإسكندرية القديم.",
+    img: "qaitbay.jpg",
+    questions: [
+      {
+        qEn: "In which Egyptian city is the Citadel of Qaitbay located?",
+        qAr: "في أي مدينة مصرية تقع قلعة قايتباي؟",
+        optsEn: ["Alexandria", "Luxor", "Sohag"],
+        optsAr: ["الإسكندرية", "الأقصر", "سوهاج"],
+        ans: 0
+      },
+      {
+        qEn: "Which ancient wonder stood on the exact site of Qaitbay Citadel?",
+        qAr: "ما هي الأعجوبة القديمة التي كانت قائمة في نفس موقع قلعة قايتباي؟",
+        optsEn: ["The Hanging Gardens", "The Lighthouse of Alexandria", "The Great Wall"],
+        optsAr: ["الحدائق المعلقة", "فنار الإسكندرية القديم", "سور الصين العظيم"],
+        ans: 1
+      },
+      {
+        qEn: "Who built the Citadel of Qaitbay in 1477 CE?",
+        qAr: "من هو السلطان الذي بنى قلعة قايتباي عام 1477م؟",
+        optsEn: ["Sultan Qaitbay", "Ramses II", "Khufu"],
+        optsAr: ["السلطان قايتباي", "رمسيس الثاني", "خوفو"],
+        ans: 0
+      }
+    ]
+  },
+  {
+    icon: "🏛️",
+    nameEn: "Grand Egyptian Museum",
+    nameAr: "المتحف المصري الكبير",
+    shortEn: "The world's largest archaeological museum, located near the Giza Pyramids.",
+    shortAr: "أكبر متحف أثري في العالم لحضارة واحدة، ويقع بجوار أهرامات الجيزة.",
+    descEn: `Located on the Giza Plateau overlooking the Great Pyramids, the Grand Egyptian Museum (GEM) is the largest archaeological museum in the world dedicated to a single civilization. It houses over 100,000 ancient Egyptian artifacts, including the complete treasure collection of King Tutankhamun displayed together for the first time, alongside the monumental statue of Ramses II in the Grand Hall.`,
+    descAr: `يقع المتحف المصري الكبير على هضبة الجيزة بالقرب من الأهرامات، وهو أكبر متحف أثري في العالم مخصص لحضارة واحدة. يضم المتحف أكثر من 100 ألف قطعة أثرية من مختلف عصور مصر القديمة، وأبرزها المجموعة الكاملة لكنوز الملك توت عنخ آمون المعروضة معاً لأول مرة، بالإضافة إلى تمثال الملك رمسيس الثاني الضخم في البهو العظيم.`,
+    toolsEn: "Grand Hall, glass facade, monumental staircase, and Tutankhamun galleries.",
+    toolsAr: "البهو العظيم، الواجهة الزجاجية، الدرج العظيم، وقاعات عرض توت عنخ آمون.",
+    img: "gem.jpg",
+    questions: [
+      {
+        qEn: "Where is the Grand Egyptian Museum (GEM) located?",
+        qAr: "أين يقع المتحف المصري الكبير؟",
+        optsEn: ["Near the Giza Pyramids", "In Alexandria", "In Aswan"],
+        optsAr: ["بالقرب من أهرامات الجيزة", "في الإسكندرية", "في أسوان"],
+        ans: 0
+      },
+      {
+        qEn: "Which famous pharaoh's complete treasure collection is displayed together for the first time at GEM?",
+        qAr: "أي ملك شهير تُعرض مجموعته الكاملة معاً لأول مرة في المتحف المصري الكبير؟",
+        optsEn: ["King Tutankhamun", "King Khufu", "King Djoser"],
+        optsAr: ["الملك توت عنخ آمون", "الملك خوفو", "الملك زوسر"],
+        ans: 0
+      },
+      {
+        qEn: "Whose monumental statue greets visitors in the museum's Grand Hall?",
+        qAr: "تمثال أي ملك ضخم يستقبل الزوار في البهو العظيم للمتحف؟",
+        optsEn: ["Khafre", "Ramses II", "Menkaure"],
+        optsAr: ["خفرع", "رمسيس الثاني", "منقرع"],
+        ans: 1
+      }
+    ]
+  },
+  {
+    icon: "🕌",
+    nameEn: "Citadel of Saladin",
+    nameAr: "قلعة صلاح الدين الأيوبي",
+    shortEn: "Medieval Islamic fortress overlooking Cairo, home to Muhammad Ali Mosque.",
+    shortAr: "قلعة تاريخية مهيبة فوق هضبة المقطم بالقاهرة تضم جامع محمد علي.",
+    descEn: `Perched atop the Mokattam Hills in Cairo, the Citadel of Saladin was built by Sultan Salah al-Din (Saladin) starting in 1176 CE to protect Egypt from Crusader invasions. For nearly 700 years, it served as the seat of government in Egypt. Its most iconic landmark today is the stunning Alabaster Mosque of Muhammad Ali Pasha, offering panoramic views over Historic Cairo and the Pyramids.`,
+    descAr: `تتربع قلعة صلاح الدين الأيوبي فوق هضبة المقطم بالقاهرة، وبدأ السلطان صلاح الدين الأيوبي بناءها عام 1176م لحماية مصر من خطر الصليبيين. ظلت القلعة مقراً للحكم في مصر لقرابة 700 عام، وتضم اليوم عدة متاحف ومساجد تاريخية أشهرها جامع محمد علي باشا (مسجد المرمر) الذي يطل بإطلالة بانورامية ساحرة على القاهرة التاريخية.`,
+    toolsEn: "Limestone fortification walls, defensive towers, alabaster domes, and historic courtyards.",
+    toolsAr: "أسوار دفاعية من الحجر الجيري، أبراج حراسة، قباب مرمرية، وساحات تاريخية.",
+    img: "saladin.jpg",
+    questions: [
+      {
+        qEn: "Why did Sultan Saladin build the Citadel on top of the Mokattam Hills in 1176 CE?",
+        qAr: "لماذا اختار السلطان صلاح الدين بناء القلعة فوق هضبة المقطم عام 1176م؟",
+        optsEn: ["For a strong defensive vantage point to protect Cairo", "To build a seaside port", "To grow rice crops"],
+        optsAr: ["لتكون موقعاً دفاعياً حصيناً يكشف القاهرة ويحميها", "لتكون ميناءً بحرياً للسفن", "لزراعة الأرز"],
+        ans: 0
+      },
+      {
+        qEn: "Which famous Ottoman-style mosque sits inside the Citadel of Saladin?",
+        qAr: "ما هو الجامع الشهير الذي يقع داخل قلعة صلاح الدين الأيوبي؟",
+        optsEn: ["Al-Azhar Mosque", "Mosque of Muhammad Ali Pasha", "Ibn Tulun Mosque"],
+        optsAr: ["الجامع الأزهر", "جامع محمد علي باشا", "جامع أحمد بن طولون"],
+        ans: 1
+      },
+      {
+        qEn: "For roughly how long did the Citadel serve as the seat of Egypt's government?",
+        qAr: "كم المدة التقريبية التي ظلت فيها القلعة مقراً للحكم في مصر؟",
+        optsEn: ["About 50 years", "Nearly 700 years", "10 years"],
+        optsAr: ["حوالي 50 عاماً", "قرابة 700 عام", "10 سنوات فقط"],
+        ans: 1
+      }
+    ]
+  }
+];
+
 function getCraftsDB() {
   var saved = localStorage.getItem("craftai_crafts_v3");
   if (saved) {
@@ -135,6 +349,32 @@ function getCraftsDB() {
     localStorage.setItem("craftai_crafts_v3", JSON.stringify(defaultCrafts));
     return defaultCrafts;
   }
+}
+
+function getActiveDB() {
+  return currentTab === "crafts" ? getCraftsDB() : monumentsDB;
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  selectedIndex = -1;
+  document.getElementById("lesson-box").style.display = "none";
+
+  var tabCraftsBtn = document.getElementById("tab-crafts");
+  var tabMonumentsBtn = document.getElementById("tab-monuments");
+
+  if (tab === "crafts") {
+    tabCraftsBtn.className = "primary-btn";
+    tabMonumentsBtn.className = "card-btn";
+    document.getElementById("crafts-title").innerText = lang == "en" ? "Egyptian Traditional Crafts" : "الحرف اليدوية المصرية";
+    document.getElementById("crafts-sub").innerText = lang == "en" ? "Select a craft to read, listen, and take a quiz." : "اختر حرفة للقراءة والاستماع وحل الاختبار.";
+  } else {
+    tabCraftsBtn.className = "card-btn";
+    tabMonumentsBtn.className = "primary-btn";
+    document.getElementById("crafts-title").innerText = lang == "en" ? "Egyptian Monuments & History" : "الآثار وتاريخ مصر";
+    document.getElementById("crafts-sub").innerText = lang == "en" ? "Select a monument to learn its history and take a quiz." : "اختر معلماً أثرياً لتعرف تاريخه وتختبر معلوماتك.";
+  }
+  renderCards();
 }
 
 function toggleAdminPass() {
@@ -194,18 +434,18 @@ function logout() {
 }
 
 function renderCards() {
-  var crafts = getCraftsDB();
+  var items = getActiveDB();
   var container = document.getElementById("cards-container");
   container.innerHTML = "";
 
-  for (var i = 0; i < crafts.length; i++) {
-    var c = crafts[i];
+  for (var i = 0; i < items.length; i++) {
+    var c = items[i];
     var title = lang == "en" ? c.nameEn : c.nameAr;
     var desc = lang == "en" ? c.shortEn : c.shortAr;
     var btnText = lang == "en" ? "Start Learning" : "ابدأ التعلم";
 
     var deleteBtn = "";
-    if (currentUser && currentUser.role == "admin") {
+    if (currentUser && currentUser.role == "admin" && currentTab === "crafts") {
       deleteBtn = '<button class="card-btn" style="border-color:red; color:red; margin-left:5px;" onclick="deleteCraft(' + i + ')">Delete</button>';
     }
 
@@ -230,8 +470,8 @@ function deleteCraft(index) {
 function openCraft(index) {
   selectedIndex = index;
   currentQIndex = 0;
-  var crafts = getCraftsDB();
-  var c = crafts[index];
+  var items = getActiveDB();
+  var c = items[index];
 
   document.getElementById("lesson-box").style.display = "block";
   document.getElementById("lesson-img").src = c.img;
@@ -251,8 +491,8 @@ function openCraft(index) {
 
 function loadQuestion() {
   answeredCurrent = false;
-  var crafts = getCraftsDB();
-  var c = crafts[selectedIndex];
+  var items = getActiveDB();
+  var c = items[selectedIndex];
   var qList = c.questions;
   var qObj = qList[currentQIndex];
   correctAns = qObj.ans;
@@ -279,8 +519,8 @@ function loadQuestion() {
 
 function checkAnswer(choice) {
   var result = document.getElementById("quiz-result");
-  var crafts = getCraftsDB();
-  var qList = crafts[selectedIndex].questions;
+  var items = getActiveDB();
+  var qList = items[selectedIndex].questions;
 
   if (choice == correctAns) {
     result.style.color = "green";
@@ -293,7 +533,7 @@ function checkAnswer(choice) {
       result.innerText = lang == "en" ? "Brilliant! +10 Points. Click Next Question!" : "ممتاز! +10 نقاط. اضغط على السؤال التالي!";
       document.getElementById("next-q-btn").style.display = "inline-block";
     } else {
-      result.innerText = lang == "en" ? "Awesome! You completed all questions for this craft! 🎉" : "رائع! لقد أتممت جميع أسئلة هذه الحرفة بنجاح! 🎉";
+      result.innerText = lang == "en" ? "Awesome! You completed all questions! 🎉" : "رائع! لقد أتممت جميع الأسئلة بنجاح! 🎉";
       document.getElementById("next-q-btn").style.display = "none";
     }
   } else {
@@ -303,15 +543,14 @@ function checkAnswer(choice) {
 }
 
 function nextQuestion() {
-  var crafts = getCraftsDB();
-  var qList = crafts[selectedIndex].questions;
+  var items = getActiveDB();
+  var qList = items[selectedIndex].questions;
   if (currentQIndex < qList.length - 1) {
     currentQIndex++;
     loadQuestion();
   }
 }
 
-// قراءة الدرس بالصوت (ميزة Accessibility لذوي الهمم)
 function speakLesson() {
   window.speechSynthesis.cancel();
   var text = document.getElementById("lesson-desc").innerText;
@@ -320,7 +559,6 @@ function speakLesson() {
   window.speechSynthesis.speak(speech);
 }
 
-// إضافة حرفة جديدة من لوحة تحكم المدير (Admin)
 function addNewCraft() {
   var nameEn = document.getElementById("new-craft-en").value;
   var nameAr = document.getElementById("new-craft-ar").value;
@@ -356,6 +594,7 @@ function addNewCraft() {
   });
 
   localStorage.setItem("craftai_crafts_v3", JSON.stringify(crafts));
+  currentTab = "crafts";
   renderCards();
   alert("New craft saved to database!");
 }
@@ -366,40 +605,34 @@ function changeLanguage() {
     document.documentElement.dir = "rtl";
     document.getElementById("lang-btn").innerText = "English";
     document.getElementById("hero-title").innerText = "اكتشف. تعلّم. احفظ التراث.";
-    document.getElementById("hero-desc").innerText = "تعلّم الحرف اليدوية المصرية، اختبر معلوماتك، وتعرف عليها بالذكاء الاصطناعي.";
+    document.getElementById("hero-desc").innerText = "تعلّم الحرف اليدوية المصرية، استكشف الآثار التاريخية، وتعرف عليها بالذكاء الاصطناعي.";
     document.getElementById("points-label").innerText = "نقاطك:";
-    document.getElementById("crafts-title").innerText = "الحرف اليدوية المصرية";
-    document.getElementById("crafts-sub").innerText = "اختر حرفة للقراءة والاستماع وحل الاختبار.";
-    document.getElementById("tools-label").innerText = "الأدوات المستخدمة: ";
+    document.getElementById("tools-label").innerText = "الأدوات / المواد: ";
     document.getElementById("quiz-heading").innerText = "اختبار الفهم والاستنتاج";
-    document.getElementById("scan-title").innerText = "ماسح الحرف بالذكاء الاصطناعي";
-    document.getElementById("scan-desc").innerText = "ارفع صورة لأي حرفة ليتعرف عليها نموذج الذكاء الاصطناعي.";
+    document.getElementById("scan-title").innerText = "ماسح التراث والآثار بالذكاء الاصطناعي";
+    document.getElementById("scan-desc").innerText = "ارفع صورة لأي حرفة أو معلم أثري مصري ليتعرف عليه الذكاء الاصطناعي.";
   } else {
     lang = "en";
     document.documentElement.dir = "ltr";
     document.getElementById("lang-btn").innerText = "عربي";
     document.getElementById("hero-title").innerText = "Discover. Learn. Preserve.";
-    document.getElementById("hero-desc").innerText = "Learn traditional Egyptian crafts, test your skills, and identify crafts using AI.";
+    document.getElementById("hero-desc").innerText = "Learn traditional Egyptian crafts, explore ancient monuments, and identify heritage using AI.";
     document.getElementById("points-label").innerText = "Your Points:";
-    document.getElementById("crafts-title").innerText = "Egyptian Traditional Crafts";
-    document.getElementById("crafts-sub").innerText = "Select a craft to read, listen, and take a quiz.";
-    document.getElementById("tools-label").innerText = "Tools Used: ";
+    document.getElementById("tools-label").innerText = "Tools / Materials: ";
     document.getElementById("quiz-heading").innerText = "Analytical Quiz";
-    document.getElementById("scan-title").innerText = "AI Craft Scanner";
-    document.getElementById("scan-desc").innerText = "Upload a photo of a craft to identify it using our AI model.";
+    document.getElementById("scan-title").innerText = "AI Heritage & Landmarks Scanner";
+    document.getElementById("scan-desc").innerText = "Upload a photo of an Egyptian craft or landmark to identify it using our AI model.";
   }
-  renderCards();
+  switchTab(currentTab);
   if (selectedIndex != -1) {
     openCraft(selectedIndex);
   }
 }
 
-// ربط نموذج الذكاء الاصطناعي من Teachable Machine
-// رابط الموديل الجديد (الحرف + الأماكن الأثرية)
+// موديل الذكاء الاصطناعي
 var modelURL = "https://teachablemachine.withgoogle.com/models/TwUPQ3CON/";
 var aiModel = null;
 
-// قاعدة بيانات معلومات الأماكن الأثرية والحرف
 var aiInfoDB = {
   "Pyramids of Giza": {
     ar: "أهرامات الجيزة: من عجائب الدنيا السبع القديمة، بُنيت كمقابر ملكية للفراعنة خوفو وخفرع ومنقرع منذ أكثر من 4500 عام في الجيزة.",
@@ -416,6 +649,14 @@ var aiInfoDB = {
   "Citadel of Qaitbay": {
     ar: "قلعة قايتباي: قلعة دفاعية تاريخية تقع على ساحل البحر المتوسط بالإسكندرية، بُنيت عام 1477م في موقع فنار الإسكندرية القديم.",
     en: "Citadel of Qaitbay: A 15th-century defensive fortress in Alexandria built on the exact site of the ancient Lighthouse of Alexandria."
+  },
+  "Grand Egyptian Museum": {
+    ar: "المتحف المصري الكبير: أكبر متحف أثري في العالم لحضارة واحدة، يقع بجوار أهرامات الجيزة ويضم المجموعة الكاملة لكنوز توت عنخ آمون.",
+    en: "Grand Egyptian Museum: The world's largest archaeological museum dedicated to a single civilization, located near the Giza Pyramids."
+  },
+  "Citadel of Saladin": {
+    ar: "قلعة صلاح الدين الأيوبي: قلعة دفاعية تاريخية فوق هضبة المقطم بالقاهرة، بُنيت عام 1176م وتضم جامع محمد علي باشا الشهير.",
+    en: "Citadel of Saladin: A medieval Islamic fortress overlooking Cairo, built starting in 1176 CE and home to the Mosque of Muhammad Ali."
   },
   "Khayamiya": {
     ar: "الخيامية: فن تطريز الأقمشة الملونة يدوياً في القاهرة التاريخية، ويتركز حالياً في شارع الخيامية بباب زويلة.",
